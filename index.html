@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YU Verse öğrenci girişi (deneme)</title>
+<style>
+  :root { --zemin: #f5f6f8; --kart: #fff; --yazi: #1b1f24; --soluk: #5b6470; --vurgu: #0b5cad; --hata: #b42318; --tamam: #157f3b; --cizgi: #d9dde3; }
+  @media (prefers-color-scheme: dark) {
+    :root { --zemin: #111418; --kart: #1b2027; --yazi: #e8ebef; --soluk: #9aa4b0; --vurgu: #5aa2ee; --hata: #f97066; --tamam: #47cd89; --cizgi: #2e3640; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--zemin); color: var(--yazi); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: 100%; max-width: 420px; }
+  .serit { background: #fdf0c4; color: #5c4400; border-radius: 8px; padding: 8px 12px; font-size: 14px; margin-bottom: 16px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.alt { margin: 0 0 20px; color: var(--soluk); font-size: 14px; }
+  label { display: block; font-size: 14px; font-weight: 600; margin: 12px 0 4px; }
+  input { width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--cizgi); border-radius: 8px; }
+  input:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+  button { margin-top: 20px; width: 100%; padding: 11px; font: inherit; font-weight: 600; color: #fff; background: var(--vurgu); border: 0; border-radius: 8px; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #sonuc { min-height: 24px; margin-top: 16px; font-size: 15px; }
+  #sonuc.hata { color: var(--hata); }
+  #sonuc.tamam { color: var(--tamam); font-weight: 600; }
+  details { margin-top: 20px; font-size: 14px; color: var(--soluk); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  td, th { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--cizgi); }
+  a { color: var(--vurgu); }
+  footer { margin-top: 16px; font-size: 13px; color: var(--soluk); }
+</style>
+</head>
+<body>
+<main>
+  <div class="serit" role="note"><strong>Deneme sayfası.</strong> Listedeki öğrenciler uydurmadır; gerçek kişi ya da okul verisi yoktur.</div>
+  <div class="kart">
+    <h1>YU Verse öğrenci girişi</h1>
+    <p class="alt">Öğrenci numaran ve şifrenle giriş yap.</p>
+    <form id="form" autocomplete="off" novalidate>
+      <label for="no">Öğrenci numarası</label>
+      <input id="no" name="no" inputmode="numeric" required>
+      <label for="sifre">Şifre</label>
+      <input id="sifre" name="sifre" type="password" required>
+      <button id="dugme" type="submit">Giriş yap</button>
+    </form>
+    <div id="sonuc" role="status" aria-live="polite"></div>
+    <details>
+      <summary>Deneme hesapları</summary>
+      <table id="hesaplar"><tr><td>Yükleniyor…</td></tr></table>
+    </details>
+  </div>
+  <footer>Liste: <a href="ogrenciler.csv">ogrenciler.csv</a> (şifre yok, yalnız özet). Doğrulama tarayıcıda yapılır; okulun LDAP sistemine bağlanınca bu adım sunucuya taşınacak.</footer>
+</main>
+<script src="giris.js"></script>
+</body>
+</html>
